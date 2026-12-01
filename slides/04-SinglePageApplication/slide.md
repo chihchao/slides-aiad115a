@@ -1178,7 +1178,6 @@ pre, code { font-size: 0.8em; }
 建立專案規則與工作說明書 `AGENTS.md`
 ```markdown
 請在專案資料夾建立 `AGENTS.md`，內容如下：
-
 ## 規則
 - 一律使用繁體中文進行對話與撰寫註解。
 - 修改程式碼前，先簡要說明修改計畫。
@@ -1189,6 +1188,7 @@ pre, code { font-size: 0.8em; }
 - 驗證與資料庫：Firebase Auth + Cloud Firestore
 - 3D：Three.js + React Three Fiber + drei
 - PWA：vite-plugin-pwa
+- 背景音樂與音效：Tone.js + ZzFX（程式合成，不使用音檔）
 - 部署：Firebase Hosting
 ```
 
