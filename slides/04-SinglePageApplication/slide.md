@@ -979,6 +979,81 @@ td, th { font-size: 0.6em; }
 
 ---
 
+### 原則 1–2：系統狀態可見、貼近真實世界
+
+<hr>
+
+- **1. 系統狀態可見**（Visibility of System Status）
+  - 每個操作都要在合理時間內給回饋，使用者才知道系統「有在動」
+  - SPA 實例：讀取 Firestore 時顯示骨架畫面、按鈕送出後變成「儲存中…」、成功時跳出 Toast
+  - 反例：按下「登入」後畫面毫無變化，使用者只好一直重按
+- **2. 貼近真實世界**（Match Between System and the Real World）
+  - 用使用者的語言與習慣，資訊依真實世界的順序排列
+  - SPA 實例：用「收入／支出」而非 `type: 1 / 0`；日期顯示「今天、昨天」；金額加上千分位
+  - 反例：直接顯示 `auth/wrong-password`、`permission-denied` 等 Firebase 錯誤代碼
+
+---
+
+### 原則 3–4：使用者能掌控、一致性與標準
+
+<hr>
+
+- **3. 使用者能掌控**（User Control and Freedom）
+  - 使用者常會誤按，需要清楚的「緊急出口」離開不想要的狀態
+  - SPA 實例：刪除後顯示「已刪除・復原」、對話框可按 Esc 或點背景關閉、瀏覽器「上一頁」能正確返回
+  - 反例：多步驟表單沒有「上一步」，SPA 路由沒處理好導致上一頁直接跳出網站
+- **4. 一致性與標準**（Consistency and Standards）
+  - 內部一致：同一個動作在每頁長得一樣；外部一致：遵循使用者熟悉的平台慣例
+  - SPA 實例：主要按鈕統一顏色與位置、用設計系統的共用元件、Logo 點擊回首頁
+  - 反例：這頁用「儲存」，那頁用「確定」「送出」；刪除按鈕有時紅色有時藍色
+
+---
+
+### 原則 5–6：預防錯誤、辨識優於回想
+
+<hr>
+
+- **5. 預防錯誤**（Error Prevention）
+  - 消除容易出錯的情境，或在執行危險操作前請使用者確認
+  - SPA 實例：金額欄位用 `type="number"`、必填未填時停用送出按鈕、刪除前確認、送出中防止重複點擊
+  - 反例：日期讓使用者自由輸入文字，格式五花八門最後存進 Firestore 才出錯
+- **6. 辨識優於回想**（Recognition Rather Than Recall）
+  - 把選項、動作與資訊放在眼前，減少使用者的記憶負擔
+  - SPA 實例：分類用下拉選單或標籤選擇、顯示最近使用項目、導覽列標示目前所在頁面
+  - 反例：要求使用者手動輸入分類名稱，還要記得上次是打「餐費」還是「伙食」
+
+---
+
+### 原則 7–8：彈性與效率、美觀簡約
+
+<hr>
+
+- **7. 彈性與效率**（Flexibility and Efficiency of Use）
+  - 新手能照著介面一步步完成，熟手有加速的捷徑，並可依習慣調整
+  - SPA 實例：表單按 Enter 送出、常用金額或分類一鍵帶入、篩選條件記在網址參數方便分享與書籤
+  - 反例：每新增一筆資料都要重新選日期、分類、帳戶，沒有任何預設值
+- **8. 美觀簡約**（Aesthetic and Minimalist Design）
+  - 每多一項不相關的資訊，就會和重要資訊搶注意力
+  - SPA 實例：首頁只放本月總額與最近幾筆、進階設定收進次要頁面、留白與視覺層次清楚
+  - 反例：Dashboard 塞滿十幾張圖表與按鈕，使用者找不到「新增」在哪裡
+
+---
+
+### 原則 9–10：協助辨識與修復錯誤、說明與文件
+
+<hr>
+
+- **9. 協助辨識與修復錯誤**（Help Users Recognize, Diagnose, and Recover from Errors）
+  - 錯誤訊息用白話說明「發生什麼事」與「怎麼解決」，並標示在出錯的位置
+  - SPA 實例：「密碼至少需要 6 個字元」顯示在密碼欄下方；斷線時提示「網路中斷，恢復連線後會自動同步」
+  - 反例：只顯示「發生錯誤」或一整串 Console 訊息，使用者不知道下一步該做什麼
+- **10. 說明與文件**（Help and Documentation）
+  - 最好不需要說明就能使用；真的需要時，說明要好找、聚焦任務、步驟具體
+  - SPA 實例：第一次登入的引導提示、欄位旁的 ⓘ 說明、空白狀態寫「還沒有資料，按 ＋ 新增第一筆」
+  - 反例：所有說明都放在一份很長的 FAQ 頁面，使用者得離開目前流程去翻找
+
+---
+
 ### 啟發式評估怎麼做？
 
 <hr>
@@ -997,7 +1072,7 @@ td, th { font-size: 0.6em; }
 ---
 
 <style scoped>
-pre, code { font-size: 0.8em; }
+pre, code, li { font-size: 0.9em; }
 </style>
 
 ### Skill：designer-skills 的 heuristic-evaluation
@@ -1006,12 +1081,12 @@ pre, code { font-size: 0.8em; }
 
 - **designer-skills**：開源的設計師技能包，涵蓋研究、設計系統、UI、互動、測試與交付（MIT 授權）
 - **heuristic-evaluation**：位於 `prototyping-testing` 外掛，讓 Agent 依十大原則評估介面，輸出含嚴重度與修正建議的問題清單
-- **安裝**（Claude Code）：
+- **安裝**：
 ```bash
 /plugin marketplace add Owl-Listener/designer-skills
 /plugin install prototyping-testing@designer-skills
 ```
-- **使用**：輸入 `/prototyping-testing:evaluate`，或直接說「用 Nielsen 十大原則評估我的登入與首頁流程」
+- **使用**：輸入 `/heuristic-evaluation`，或直接說「用 Nielsen 十大原則評估我的登入與首頁流程」
 - 網址：https://github.com/Owl-Listener/designer-skills
 
 ---
@@ -1202,9 +1277,6 @@ pre, code { font-size: 0.8em; }
 <hr>
 
 ---
-
-
-
 
 ### 目標：3D RPG 網頁遊戲
 
